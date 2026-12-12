@@ -19,18 +19,17 @@ public:
                     return true;
                 }
                 s.pop_back();
+               
             }
         }
         visited[r][c]=0;
+        
         return false;
     }
     bool exist(vector<vector<char>>& board, string word) {
         int m = board.size();
         int n = board[0].size();
-        string s;
-        s+=word[0];
         vector<vector<int>>visited(m,vector<int>(n,0));
-
         for(int r=0;r<m;r++){
             for(int c=0;c<n;c++){
                 if(board[r][c]==word[0]){
