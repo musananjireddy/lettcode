@@ -2,35 +2,31 @@ class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
         int  n = nums.size();
-        vector<int>ans;
-        for(int i=0;i<n;i++){
-            ans.push_back(abs(nums[i]));
-
-        }
-        int p1=0,p2=0;
-        sort(ans.begin(),ans.end());
-        for(int i=0;i<n;i++){
-            if(ans[n-1]==abs(nums[i])){
-                p1 = nums[i];
-                break;
-
-            }
-        }
-        for(int i=0;i<n;i++){
-            if(ans[n-2]==abs(nums[i])){
-                p2 = nums[i];
-                break;
-
-            }
-        }
         long long max_val = LLONG_MIN;
-        long long  res1 = (long long)p1*(long long)p2*100000;
+        sort(nums.begin(),nums.end());
+        long long res1 =(long long) nums[0]*(long long)nums[1]*100000;
         max_val = max(max_val,res1);
-        long long res2  =(long long)p1*(long long)p2*(-100000);
-        max_val = max(max_val,res2);
-        return max_val;
+        
+        long long ress1= (long long)nums[0]*(long long)nums[1]*(-100000);
+        max_val = max(max_val,ress1);
 
         
+        long long res2 = (long long)nums[n-1]*(long long)nums[n-2]*100000;
+        max_val = max(max_val,res2);
+        long  long ress2 = (long long)nums[n-1]*(long long)nums[n-2]*(-100000);
+        max_val = max(max_val,ress2);
+        long long res3 = (long long)nums[0]*(long long)nums[n-1]*100000;
+        max_val = max(max_val,res3);
+        long long ress3 = (long long)nums[0]*(long long)nums[n-1]*(-100000);
+        max_val = max(max_val,ress3);
+        long long res4 = (long long)nums[1]*(long long)nums[n-1]*(100000);
+        max_val = max(max_val,res4);
+        long long ress4 = (long long)nums[1]*(long long)nums[n-1]*(-100000);
+        max_val = max(max_val,ress4);
+        return max_val;
         
     }
 };
+        
+        
+    
